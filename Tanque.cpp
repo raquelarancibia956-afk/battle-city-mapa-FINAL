@@ -1,6 +1,5 @@
 #include "Tanque.h"
 #include "Mapa.h"
-#include "EstadosTanque.h"
 
 CTanque::CTanque(short id, int posX, int posY, int vidas) {
 	this->id = id;
@@ -9,25 +8,9 @@ CTanque::CTanque(short id, int posX, int posY, int vidas) {
 	this->posX = posX;
 	this->posY = posY;
 	this->direccion = EDireccion::arriba;
-	this->estado = new EstadoNormal();
 }
 
-CTanque::~CTanque() {
-	delete estado;
-	estado = nullptr;
-}
-
-void CTanque::setEstado(IEstadoTanque* nuevoEstado) {
-	if (nuevoEstado != nullptr && nuevoEstado != this->estado) {
-		delete this->estado;
-		this->estado = nuevoEstado;
-		this->estado->aplicar(this);
-	}
-}
-
-IEstadoTanque* CTanque::getEstado() {
-	return this->estado;
-}
+CTanque::~CTanque() {}
 
 void CTanque::setId(short id) {
 	this->id = id;

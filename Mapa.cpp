@@ -12,7 +12,8 @@ CMapa::CMapa() {
 }
 
 CMapa* CMapa::getInstancia() {
-    if (instancia == nullptr) {
+    if (instancia == nullptr) 
+    {
         instancia = new CMapa();
     }
     return instancia;

@@ -130,7 +130,8 @@
     <ClCompile Include="CFabricaEnemigo.cpp" />
     <ClCompile Include="CJuegoFacade.cpp" />
     <ClCompile Include="CMarcadorObserver.cpp" />
-    <ClCompile Include="EstadosTanque.cpp" />
+    <ClCompile Include="EstadoNormal.cpp" />
+    <ClCompile Include="EstadoRapido.cpp" />
     <ClCompile Include="FEnemigoM.cpp" />
     <ClCompile Include="Mapa.cpp" />
     <ClCompile Include="Controladora.cpp" />
@@ -151,7 +152,8 @@
     <ClInclude Include="CMarcadorObserver.h" />
     <ClInclude Include="Comun.h" />
     <ClInclude Include="CSujetoJuego.h" />
-    <ClInclude Include="EstadosTanque.h" />
+    <ClInclude Include="EstadoNormal.h" />
+    <ClInclude Include="EstadoRapido.h" />
     <ClInclude Include="FEnemigoM.h" />
     <ClInclude Include="IEstadoTanque.h" />
     <ClInclude Include="IObservadorJuego.h" />

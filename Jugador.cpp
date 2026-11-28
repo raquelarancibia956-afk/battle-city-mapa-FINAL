@@ -1,11 +1,30 @@
 #include "Jugador.h"
 #include "Mapa.h"
 #include "CColeccionEnemigo.h"
+#include "EstadoNormal.h"
 
 CJugador::CJugador(short id, int posX, int posY, int vidas) : CTanque(id, posX, posY, vidas) {
 	this->nombre = "Jugador 1";
 	this->puntuacion = 0;
 	this->setDireccion(EDireccion::arriba);
+	this->estado = new EstadoNormal();
+}
+
+CJugador::~CJugador() {
+	delete estado;
+	estado = nullptr;
+}
+
+void CJugador::setEstado(IEstadoTanque* nuevoEstado) {
+	if (nuevoEstado != nullptr && nuevoEstado != this->estado) {
+		delete this->estado;
+		this->estado = nuevoEstado;
+		this->estado->aplicar(this);
+	}
+}
+
+IEstadoTanque* CJugador::getEstado() {
+	return this->estado;
 }
 
 void CJugador::setNombre(std::string nombre) {

@@ -1,11 +1,11 @@
 #pragma once
 
-class CTanque;
+class CJugador;
 
-// Patron State: interfaz para el estado/power-up de un tanque
+// Patron State: interfaz para el estado/power-up del jugador
 class IEstadoTanque {
 public:
 	virtual ~IEstadoTanque() {}
-	virtual void aplicar(CTanque* tanque) = 0;
+	virtual void aplicar(CJugador* jugador) = 0;
 	virtual const char* getNombre() const = 0;
 };

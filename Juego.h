@@ -22,6 +22,7 @@ namespace Battle {
 		Bitmap^ bmpTrofeo = gcnew Bitmap("imagenes\\trofeo.png");
 		///////////////
 		Bitmap^ bmpTanques = gcnew Bitmap("imagenes\\tanques.png");
+		Bitmap^ bmpPowerup = gcnew Bitmap("imagenes\\powerup.png");
 		EDireccion direccionMantenida = EDireccion::ninguno;
 		Juego(void)
 		{
@@ -94,7 +95,7 @@ namespace Battle {
 			juego->moverJugador(direccionMantenida);
 		}
 
-		juego->dibujarEscena(buffer->Graphics, bmpPiso, bmpBloques, bmpTrofeo, bmpTanques);
+		juego->dibujarEscena(buffer->Graphics, bmpPiso, bmpBloques, bmpTrofeo, bmpTanques, bmpPowerup);
 		actualizarTitulo();
 
 		buffer->Render(g);
@@ -106,7 +107,7 @@ namespace Battle {
 		CMarcadorObserver* m = juego->getMarcador();
 		if (m != nullptr) {
 			System::String^ est = gcnew System::String(m->getEstadoJugador().c_str());
-			this->Text = System::String::Format("Battle City | Nivel: {0} | Vidas: {1} | Puntos: {2} | Estado: {3} (Tecla E)",
+			this->Text = System::String::Format("Battle City | Nivel: {0} | Vidas: {1} | Puntos: {2} | Estado: {3}",
 				m->getNivel(), m->getVidas(), m->getPuntuacion(), est);
 		}
 	}
@@ -146,10 +147,6 @@ namespace Battle {
 			break;
 		case Keys::Space:
 			juego->dispararJugador();
-			break;
-		case Keys::E:
-			juego->rotarEstadoJugador();
-			actualizarTitulo();
 			break;
 		case Keys::D1:
 		case Keys::NumPad1:

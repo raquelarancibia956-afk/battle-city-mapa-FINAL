@@ -1,0 +1,274 @@
+================================================================================
+GUION TÉCNICO Y NARRATIVO PARA VIDEO EXPLICATIVO
+PROYECTO: BATTLE CITY (C++/CLI - WINDOWS FORMS)
+PATRONES DE DISEÑO, ESTRUCTURA DEL CÓDIGO Y ACOPLAMIENTO ENTRE CLASES
+================================================================================
+
+DURACIÓN ESTIMADA: ~10 a 12 minutos
+PÚBLICO OBJETIVO: Profesores, evaluadores de programación orientada a objetos (POO) y desarrolladores de software.
+OBJETIVO: Explicar paso a paso la arquitectura del juego Battle City, cómo se implementaron los patrones de diseño (Facade y Factory Method), la jerarquía de herencia y polimorfismo, el funcionamiento del sistema de mapas por tiles y cómo interactúan (se acoplan) todas las clases entre sí.
+
+--------------------------------------------------------------------------------
+ESTRUCTURA DEL VIDEO
+--------------------------------------------------------------------------------
+1. ESCENA 1: INTRODUCCIÓN Y CONTEXTO DEL PROYECTO (00:00 - 01:15)
+2. ESCENA 2: VISTA GENERAL DE LA ARQUITECTURA Y MODELO DE DOMINIO (01:15 - 02:30)
+3. ESCENA 3: PATRÓN DE DISEÑO 1 - FACADE (FACHADA) (02:30 - 04:15)
+4. ESCENA 4: PATRÓN DE DISEÑO 2 - FACTORY METHOD (MÉTODO DE FÁBRICA) (04:15 - 06:00)
+5. ESCENA 5: JERARQUÍA DE HERENCIA Y POLIMORFISMO (TANQUES) (06:00 - 07:45)
+6. ESCENA 6: SISTEMA DE MAPAS, TILES Y RECORTES GRÁFICOS (07:45 - 09:15)
+7. ESCENA 7: MAPA DE ACOPLAMIENTO Y FLUJO COMPLETO DE EJECUCIÓN (09:15 - 10:45)
+8. ESCENA 8: CONCLUSIÓN Y RESUMEN TÉCNICO (10:45 - 11:30)
+
+================================================================================
+ESCENA 1: INTRODUCCIÓN Y CONTEXTO DEL PROYECTO
+Tiempo: 00:00 - 01:15
+================================================================================
+
+[PLANO VISUAL]
+- Pantalla completa mostrando la ejecución del juego con el mapa de Battle City cargado, los tanques posicionados y el águila/trofeo visible.
+- En la esquina inferior derecha, texto animado: "Proyecto Battle City | C++/CLI - Windows Forms".
+
+[LOCUTOR (Voz en off)]
+"¡Hola a todos! Bienvenidos a este video técnico donde analizaremos a profundidad la arquitectura, patrones de diseño e implementación del videojuego Battle City, desarrollado en C++/CLI bajo el entorno de Windows Forms en Visual Studio.
+
+El objetivo de este proyecto no es solamente recrear la estética clásica de los tanques de 8 bits sobre una cuadrícula de juego, sino aplicar principios sólidos de la Programación Orientada a Objetos: bajo acoplamiento, alta cohesión, encapsulamiento y la implementación práctica de patrones de diseño clásicos de la banda de los cuatro (Gang of Four), específicamente el patrón Facade y el patrón Factory Method.
+
+A lo largo de este video, desglosaremos cada clase del proyecto, analizaremos su código fuente exacto y veremos cómo cada componente se conecta con los demás para dar vida al juego."
+
+================================================================================
+ESCENA 2: VISTA GENERAL DE LA ARQUITECTURA Y MODELO DE DOMINIO
+Tiempo: 01:15 - 02:30
+================================================================================
+
+[PLANO VISUAL]
+- Se muestra un diagrama de clases estructurado en 3 capas:
+  1. Capa de Presentación: `Juego.h` (Formulario Windows Forms).
+  2. Capa de Fachada / Control: `CJuegoFacade` (y clase auxiliar `CControladora`).
+  3. Capa de Dominio del Juego:
+     - Eje Terreno: `CMapa` y `CBloque`.
+     - Eje Entidades/Tanques: `CTanque` (abstracta), `CJugador`, `CEnemigo`.
+     - Eje Fábricas y Gestión: `CFabricaEnemigo`, `FEnemigoM`, `CColeccionEnemigo`.
+     - Eje Configuración Global: `Comun.h`.
+
+[LOCUTOR]
+"Para comprender este proyecto, dividimos el sistema en tres capas lógicas fundamentales:
+
+Primero, la Capa de Presentación, encabezada por 'Juego.h', un formulario administrado de Windows Forms que gestiona la ventana, los eventos de teclado y el ciclo de refresco mediante un Timer y doble búfer para evitar parpadeos visuales.
+
+Segundo, la Capa de Fachada, representada por la clase 'CJuegoFacade'. Esta clase actúa como el único punto de contacto entre la interfaz gráfica y toda la lógica del juego, encapsulando la complejidad interna.
+
+Y tercero, la Capa de Dominio, donde encontramos:
+- El sistema de escenarios, gobernado por 'CMapa' y 'CBloque'.
+- La jerarquía de vehículos de combate, con la clase base abstracta 'CTanque' de la cual heredan 'CJugador' y 'CEnemigo'.
+- El sistema de generación y administración de enemigos, estructurado con una fábrica 'CFabricaEnemigo' y un contenedor dinámico 'CColeccionEnemigo'.
+- Y finalmente 'Comun.h', donde se definen constantes globales como el tamaño de la cuadrícula de 13 por 13 casillas y las dimensiones de 64 por 64 píxeles para los sprites.
+
+Veamos ahora en detalle los patrones de diseño que estructuran este diseño."
+
+================================================================================
+ESCENA 3: PATRÓN DE DISEÑO 1 - FACADE (FACHADA)
+Tiempo: 02:30 - 04:15
+================================================================================
+
+[PLANO VISUAL]
+- Transición al editor de código. Se resalta 'CJuegoFacade.h' y luego 'CJuegoFacade.cpp'.
+- En paralelo, se muestra una animación donde la ventana del formulario ('Juego.h') solo tiene una flecha hacia 'CJuegoFacade', y desde 'CJuegoFacade' salen múltiples flechas hacia 'CMapa', 'CJugador' y 'CColeccionEnemigo'.
+
+[LOCUTOR]
+"Comencemos con el primer gran patrón de diseño: el Patrón Facade, implementado en la clase 'CJuegoFacade'.
+
+¿Qué problema resuelve?
+En un videojuego, la interfaz gráfica no debería preocuparse por la inicialización de matrices de bloques, la carga de enemigos, ni el orden específico en que se deben pintar las capas de sprites. Si el Formulario interactuara directamente con todas estas clases, tendríamos un acoplamiento extremo, conocido comúnmente como código espagueti.
+
+Aquí es donde entra 'CJuegoFacade'. Observemos su cabecera en CJuegoFacade.h:
+La clase contiene internamente tres punteros privados:
+- Un puntero a 'CMapa'.
+- Un puntero a 'CJugador'.
+- Y un puntero a 'CColeccionEnemigo'.
+
+Y de cara al exterior, expone una interfaz sumamente limpia y reducida con solo dos métodos esenciales:
+1. 'iniciarNivel(int nivel, int cantidadEnemigos)'
+2. 'dibujarEscena(Graphics^ g, Bitmap^ bmpPiso, Bitmap^ bmpBloques, Bitmap^ bmpTrofeo, Bitmap^ bmpTanques)'
+
+Pasemos a 'CJuegoFacade.cpp'. Al llamar a 'iniciarNivel', el Facade:
+1. Limpia los enemigos activos anteriores con 'enemigos->limpiar()'.
+2. Conmuta el nivel del mapa llamando a 'nivel1()', 'nivel2()', etc., según el parámetro.
+3. Instancia la fábrica concreta 'FEnemigoM' y delega la creación de los enemigos a 'enemigos->crearVarios(&fabrica, cantidadEnemigos, mapa)'.
+
+Y en 'dibujarEscena', coordina en estricto orden de renderizado:
+Primero dibuja el mapa de fondo; luego dibuja al jugador; y finalmente dibuja a los enemigos.
+
+Gracias a esto, en el formulario 'Juego.h', el evento del Timer se resume a una sola línea:
+'juego->dibujarEscena(buffer->Graphics, bmpPiso, bmpBloques, bmpTrofeo, bmpTanques);'
+El formulario desconoce por completo la lógica interna del mapa o de los tanques. ¡Eso es desacoplamiento!"
+
+================================================================================
+ESCENA 4: PATRÓN DE DISEÑO 2 - FACTORY METHOD (MÉTODO DE FÁBRICA)
+Tiempo: 04:15 - 06:00
+================================================================================
+
+[PLANO VISUAL]
+- Pantalla dividida: a la izquierda 'CFabricaEnemigo.h' y 'FEnemigoM.h'; a la derecha 'CColeccionEnemigo.h' y 'CColeccionEnemigo.cpp'.
+- Diagrama UML destacando la clase abstracta 'CFabricaEnemigo' con el método virtual puro 'crearEnemigo', y su clase derivada 'FEnemigoM'.
+
+[LOCUTOR]
+"El segundo patrón fundamental es el Factory Method o Método de Fábrica, implementado en 'CFabricaEnemigo' y 'FEnemigoM'.
+
+¿Cuál es su propósito?
+El principio de inversión de dependencias y el principio de Abierto/Cerrado (OCP) nos dictan que una clase gestora, como 'CColeccionEnemigo', no debe depender directamente de cómo se construye un enemigo en particular. Si el día de mañana queremos añadir tanques blindados, tanques rápidos o jefes con parámetros distintos, no deberíamos modificar la clase de colección.
+
+Analicemos el código:
+En 'CFabricaEnemigo.h' declaramos una clase base abstracta:
+'class CFabricaEnemigo {
+ public:
+    virtual ~CFabricaEnemigo() {}
+    virtual CEnemigo* crearEnemigo(short id, int x, int y) = 0;
+};'
+
+Luego tenemos 'FEnemigoM.h', que es nuestra fábrica concreta:
+Hereda de 'CFabricaEnemigo' e implementa el método virtual sobrecargado, devolviendo:
+'new CEnemigo(id, 0, x, y, 1);'
+
+Ahora veamos cómo se acopla esto con 'CColeccionEnemigo.cpp':
+El método 'crear' recibe un puntero polimórfico a la fábrica abstracta:
+'void CColeccionEnemigo::crear(CFabricaEnemigo* fabrica, int x, int y) {
+    enemigos.push_back(fabrica->crearEnemigo(siguienteId++, x, y));
+}'
+
+¿Por qué es esto tan potente? Porque 'CColeccionEnemigo' desconoce por completo qué clase concreta de enemigo se está fabricando; solo sabe que la fábrica le retornará un objeto que cumple con la interfaz de 'CEnemigo'. Esto garantiza una extensibilidad impecable."
+
+================================================================================
+ESCENA 5: JERARQUÍA DE HERENCIA Y POLIMORFISMO (TANQUES)
+Tiempo: 06:00 - 07:45
+================================================================================
+
+[PLANO VISUAL]
+- Se muestra el archivo 'Tanque.h' y luego el árbol de herencia hacia 'Jugador.h' y 'Enemigo.h'.
+- Ilustración del spritesheet 'tanques.png' mostrando cómo se recortan las filas de rotación (Arriba, Izquierda, Abajo, Derecha).
+
+[LOCUTOR]
+"Analicemos ahora el núcleo de las entidades del juego: la jerarquía de tanques basada en herencia y polimorfismo.
+
+Todo nace en 'Tanque.h' con la clase base abstracta 'CTanque'.
+Esta clase almacena las propiedades esenciales de cualquier tanque:
+- Su identificador ('id').
+- Vidas restantes.
+- Dirección actual ('EDireccion': arriba, abajo, izquierda, derecha).
+- Velocidad de desplazamiento.
+- Coordenadas de posición ('posX', 'posY').
+
+Y define un método virtual puro:
+'virtual void dibujar(Graphics^ g, Bitmap^ bmpTanques) = 0;'
+Esto convierte a 'CTanque' en una clase abstracta, obligando a cada tipo de tanque a definir su propia manera de representarse gráficamente.
+
+Además, 'CTanque' implementa un método protegido sumamente elegante llamado 'dibujarSprite'.
+Este método resuelve de forma matemática el recorte del spritesheet:
+Dependiendo de la dirección del tanque:
+- Arriba: desplazamiento 0.
+- Izquierda: desplazamiento 1.
+- Abajo: desplazamiento 2.
+- Derecha: desplazamiento 3.
+Con esta lógica, calcula un rectángulo 'origen' dentro de la imagen 'tanques.png' y un rectángulo 'destino' en la pantalla, invocando 'g->DrawImage'.
+
+De 'CTanque' se derivan dos clases:
+1. 'CJugador': En 'Jugador.cpp', sobrescribe 'dibujar' usando la constante 'FILA_JUGADOR' (fila 0 del sprite). Inicia mirando hacia arriba.
+2. 'CEnemigo': Almacena un 'ETipoTanque' y en 'Enemigo.cpp' sobrescribe 'dibujar' calculando la fila correspondiente:
+'FILA_ENEMIGO + tipo * FILAS_POR_TIPO'. Inicia mirando hacia abajo.
+
+Esto es polimorfismo en estado puro: la colección de enemigos puede recorrer un vector de punteros a 'CEnemigo' e invocar 'dibujar()' sin tener que saber el tipo específico de tanque en un switch-case."
+
+================================================================================
+ESCENA 6: SISTEMA DE MAPAS, TILES Y RECORTES GRÁFICOS
+Tiempo: 07:45 - 09:15
+================================================================================
+
+[PLANO VISUAL]
+- Se enfoca 'Mapa.h', 'Mapa.cpp' y 'Bloque.h'.
+- En pantalla se visualiza una de las matrices 13x13 (por ejemplo, el nivel 1 o el nivel 3) al lado de las texturas de bloques ('bloques.png', 'pisos.png', 'trofeo.png').
+
+[LOCUTOR]
+"Veamos ahora el sistema de escenarios, modelado en 'CMapa' y 'CBloque'.
+
+Battle City se basa en una cuadrícula lógica clásica de 13 filas por 13 columnas.
+Cada casilla del mapa está representada por una instancia de 'CBloque', que encapsula:
+- Su tipo ('ETipoBloque'): piso, destruible (ladrillos), noDestruible (acero), agua, arbol y trofeo (la base con el águila).
+- Y su nivel de durabilidad o resistencia.
+
+En 'Mapa.cpp', los niveles del 1 al 5 están definidos como matrices numéricas bidimensionales.
+Por ejemplo, el valor 1 corresponde al piso transitable, el 2 a los bloques destruibles, el 3 al acero, el 4 al agua, el 5 a los árboles y el 9 al trofeo ubicado en la parte inferior central.
+
+El método 'DibujarMapa' recorre las 13 filas y 13 columnas. Para cada posición, consulta el tipo de bloque y realiza el cálculo de píxeles:
+Multiplica las coordenadas de la cuadrícula por 'ANCHO_IMAGEN' (64 píxeles) y recorta la porción exacta de los spritesheets 'pisos.png', 'bloques.png' y 'trofeo.png'.
+
+Un detalle clave de acoplamiento entre el mapa y los enemigos lo encontramos en 'CColeccionEnemigo::crearVarios':
+La colección recibe una referencia al 'CMapa' y, antes de colocar un enemigo, ejecuta:
+'if (mapa->getBloque(i, j)->getTipo() == ETipoBloque::piso)'
+Garantizando que ningún enemigo aparezca atrapado dentro de una pared de acero o sobre el agua."
+
+================================================================================
+ESCENA 7: MAPA DE ACOPLAMIENTO Y FLUJO COMPLETO DE EJECUCIÓN
+Tiempo: 09:15 - 10:45
+================================================================================
+
+[PLANO VISUAL]
+- Diagrama de secuencia dinámico o animación de flujo que muestra:
+  1. Usuario presiona la tecla '1' o inicia la aplicación.
+  2. 'Juego.h' llama a 'juego->iniciarNivel(1, 4)'.
+  3. 'CJuegoFacade' llama a 'mapa->nivel1()'.
+  4. 'CJuegoFacade' le pasa 'FEnemigoM' y 'CMapa' a 'CColeccionEnemigo::crearVarios'.
+  5. 'CColeccionEnemigo' consulta a 'CMapa' y crea los 'CEnemigo' vía 'FEnemigoM'.
+  6. El Timer dispara 'timer1_Tick' cada 100 ms.
+  7. 'CJuegoFacade::dibujarEscena' coordina el render sobre el 'BufferedGraphics'.
+
+[LOCUTOR]
+"Ahora que conocemos cada pieza, veamos cómo se conectan y colaboran entre sí en un ciclo de ejecución real:
+
+Paso 1: Inicio del juego.
+Al cargar el formulario en 'Juego_Load', se llama a:
+'juego->iniciarNivel(1, 4);'
+
+Paso 2: Coordinación en el Facade.
+La fachada 'CJuegoFacade' toma el control:
+- Invoca 'mapa->nivel1()', llenando la matriz 13x13 con bloques de piso, ladrillos y trofeo.
+- Crea una instancia de la fábrica 'FEnemigoM'.
+- Llama a 'enemigos->crearVarios(&fabrica, 4, mapa)'.
+
+Paso 3: Colaboración entre Colección, Fábrica y Mapa.
+'CColeccionEnemigo' itera la primera fila de la cuadrícula. Le pregunta a 'CMapa' si la casilla es de tipo 'piso'. Cuando encuentra una casilla libre, le pide a la fábrica 'FEnemigoM' que cree un nuevo 'CEnemigo' en esas coordenadas en píxeles y lo añade a su vector dinámico.
+
+Paso 4: El Game Loop y Renderizado.
+El formulario posee un Timer ('timer1') que se dispara periódicamente.
+En cada 'Tick':
+1. Se crea un búfer gráfico con 'BufferedGraphicsManager' asignado al área del formulario.
+2. Se llama a 'juego->dibujarEscena(...)', pasándole el contexto gráfico y los 4 bitmaps.
+3. El Facade dibuja en cascada: primero el fondo con 'mapa->DibujarMapa', luego el tanque con 'jugador->dibujar' y finalmente los enemigos con 'enemigos->dibujar'.
+4. Se hace 'buffer->Render(g)', volcando toda la imagen procesada en memoria directamente a la pantalla de un solo golpe, eliminando cualquier efecto de parpadeo.
+
+Paso 5: Interacción del usuario.
+Si el usuario presiona las teclas numéricas del 1 al 5, el evento 'KeyDown' intercepta la tecla y solicita al Facade recargar el nivel correspondiente, reconstruyendo la escena en tiempo real de manera limpia e instantánea."
+
+================================================================================
+ESCENA 8: CONCLUSIÓN Y RESUMEN TÉCNICO
+Tiempo: 10:45 - 11:30
+================================================================================
+
+[PLANO VISUAL]
+- Pantalla con resumen de viñetas de los logros técnicos del proyecto.
+- Plano final con el juego funcionando y créditos en pantalla.
+
+[LOCUTOR]
+"En conclusión, este proyecto de Battle City demuestra una implementación rigurosa de las buenas prácticas de ingeniería de software:
+
+1. Aplicación del Patrón Facade: Para otorgar una interfaz simple y blindar la capa gráfica de los detalles internos.
+2. Aplicación del Patrón Factory Method: Para abstraer y flexibilizar la creación de entidades enemigas.
+3. Herencia y Polimorfismo: Con una clase base 'CTanque' que reutiliza la lógica matemática de recorte de sprites en 'dibujarSprite' y permite comportamiento polimórfico en sus derivados.
+4. Y un diseño modular: Donde el mapa de tiles, las entidades y la presentación gráfica mantienen responsabilidades bien delimitadas.
+
+Con esta arquitectura base sólida, el proyecto queda perfectamente preparado para las siguientes fases, como la integración completa de proyectiles, colisiones y la inteligencia artificial de patrullaje para los enemigos.
+
+Muchas gracias por su atención. ¡Hasta la próxima!"
+
+================================================================================
+FIN DEL GUION
+================================================================================

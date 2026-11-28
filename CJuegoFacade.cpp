@@ -1,6 +1,7 @@
 #include "CJuegoFacade.h"
 #include "Comun.h"
-#include "EstadosTanque.h"
+#include "EstadoNormal.h"
+#include "EstadoRapido.h"
 #include <cstring>
 #include <cstdlib>
 
@@ -15,11 +16,14 @@ CJuegoFacade::CJuegoFacade() {
 	marcador = new CMarcadorObserver();
 	nivelActual = 1;
 	juegoGanado = false;
+	tiempoVelocidadRestante = 0;
+	contadorSpawnPowerup = 0;
 	agregarObservador(marcador);
 }
 
 CJuegoFacade::~CJuegoFacade() {
 	limpiarProyectiles();
+	limpiarPowerups();
 	quitarObservador(marcador);
 	delete marcador;
 	delete jugador;
@@ -33,11 +37,91 @@ void CJuegoFacade::limpiarProyectiles() {
 	proyectiles.clear();
 }
 
+void CJuegoFacade::limpiarPowerups() {
+	for (Powerup* pw : powerups) {
+		delete pw;
+	}
+	powerups.clear();
+}
+
+void CJuegoFacade::generarPowerupAleatorio() {
+	if (mapa == nullptr) return;
+
+	ETipoPowerup tipos[3] = {
+		ETipoPowerup::velocidad,
+		ETipoPowerup::masVida,
+		ETipoPowerup::menosVida
+	};
+	ETipoPowerup elegido = tipos[std::rand() % 3];
+
+	for (int intento = 0; intento < 30; intento++) {
+		int f = std::rand() % MAX_FILAS;
+		int c = std::rand() % MAX_COLUMNAS;
+		CBloque* b = mapa->getBloque(f, c);
+		if (b != nullptr && b->getTipo() == ETipoBloque::piso) {
+			int px = c * ANCHO_IMAGEN;
+			int py = f * ALTO_IMAGEN;
+			if (jugador != nullptr && colisionaRect(px, py, ANCHO_IMAGEN, ALTO_IMAGEN,
+				jugador->getX(), jugador->getY(), ANCHO_TANQUE, ALTO_TANQUE)) {
+				continue;
+			}
+			powerups.push_back(new Powerup(elegido, px, py, 300));
+			return;
+		}
+	}
+}
+
+void CJuegoFacade::verificarRecogerPowerups() {
+	if (jugador == nullptr || juegoGanado) return;
+
+	bool cambioEstado = false;
+	for (Powerup* pw : powerups) {
+		if (pw == nullptr || !pw->estaActivo()) continue;
+
+		if (colisionaRect(jugador->getX(), jugador->getY(), ANCHO_TANQUE, ALTO_TANQUE,
+			pw->getX(), pw->getY(), ANCHO_IMAGEN, ALTO_IMAGEN)) {
+			pw->desactivar();
+			cambioEstado = true;
+
+			switch (pw->getTipo()) {
+			case ETipoPowerup::velocidad:
+				jugador->setEstado(new EstadoRapido());
+				tiempoVelocidadRestante = 160;
+				break;
+			case ETipoPowerup::masVida:
+				jugador->setVidas(jugador->getVidas() + 1);
+				break;
+			case ETipoPowerup::menosVida:
+			{
+				short vidasRestantes = jugador->getVidas() - 1;
+				jugador->setVidas(vidasRestantes);
+				if (vidasRestantes <= 0) {
+					jugador->setVidas(3);
+					jugador->setPuntuacion(0);
+					jugador->setEstado(new EstadoNormal());
+					iniciarNivel(1, 4);
+					return;
+				}
+				break;
+			}
+			}
+		}
+	}
+
+	if (cambioEstado) {
+		std::string nomEstado = jugador->getEstado() ? jugador->getEstado()->getNombre() : "Normal";
+		notificar(jugador->getVidas(), jugador->getPuntuacion(), nivelActual, nomEstado);
+	}
+}
+
 void CJuegoFacade::iniciarNivel(int nivel, int cantidadEnemigos) {
 	limpiarProyectiles();
+	limpiarPowerups();
 	enemigos->limpiar();   
 	nivelActual = nivel;
 	juegoGanado = false;
+	tiempoVelocidadRestante = 0;
+	contadorSpawnPowerup = 0;
 
 	switch (nivel) {
 	case 1: mapa->nivel1(); break;
@@ -55,6 +139,8 @@ void CJuegoFacade::iniciarNivel(int nivel, int cantidadEnemigos) {
 	}
 	FEnemigoM fabrica;
 	enemigos->crearVarios(&fabrica, cantidadEnemigos, mapa);   
+	generarPowerupAleatorio();
+	generarPowerupAleatorio();
 }
 
 bool CJuegoFacade::jugadorEnTrofeo() {
@@ -94,6 +180,7 @@ void CJuegoFacade::verificarAvanceNivel() {
 void CJuegoFacade::moverJugador(EDireccion direccion) {
 	if (jugador != nullptr && !juegoGanado) {
 		jugador->mover(direccion, mapa, enemigos);
+		verificarRecogerPowerups();
 		verificarAvanceNivel();
 	}
 }
@@ -146,6 +233,38 @@ bool CJuegoFacade::estaGanado() const {
 void CJuegoFacade::actualizar() {
 	if (juegoGanado || jugador == nullptr || enemigos == nullptr || mapa == nullptr) return;
 
+	bool cambioEstado = false;
+
+	// 0. Temporizador del efecto de velocidad y spawn de power-ups
+	if (tiempoVelocidadRestante > 0) {
+		tiempoVelocidadRestante--;
+		if (tiempoVelocidadRestante == 0) {
+			jugador->setEstado(new EstadoNormal());
+			cambioEstado = true;
+		}
+	}
+
+	contadorSpawnPowerup++;
+	if (contadorSpawnPowerup >= 150) {
+		contadorSpawnPowerup = 0;
+		if (powerups.size() < 2) {
+			generarPowerupAleatorio();
+		}
+	}
+
+	for (size_t i = 0; i < powerups.size(); ) {
+		if (powerups[i] != nullptr) {
+			powerups[i]->actualizarTiempo();
+		}
+		if (powerups[i] == nullptr || !powerups[i]->estaActivo()) {
+			delete powerups[i];
+			powerups.erase(powerups.begin() + i);
+		} else {
+			i++;
+		}
+	}
+	verificarRecogerPowerups();
+
 	// 1. Mover enemigos
 	enemigos->mover(jugador->getX(), jugador->getY(), mapa);
 
@@ -160,7 +279,6 @@ void CJuegoFacade::actualizar() {
 	}
 
 	// 3. Mover proyectiles y verificar impactos
-	bool cambioEstado = false;
 	for (Proyectil* p : proyectiles) {
 		if (p == nullptr || !p->estaActivo()) continue;
 		p->mover(mapa);
@@ -225,9 +343,14 @@ void CJuegoFacade::actualizar() {
 }
 
 void CJuegoFacade::dibujarEscena(Graphics^ g, Bitmap^ bmpPiso, Bitmap^ bmpBloques,
-	Bitmap^ bmpTrofeo, Bitmap^ bmpTanques) {
+	Bitmap^ bmpTrofeo, Bitmap^ bmpTanques, Bitmap^ bmpPowerup) {
 	actualizar();
 	mapa->DibujarMapa(g, bmpPiso, bmpBloques, bmpTrofeo);
+	for (Powerup* pw : powerups) {
+		if (pw != nullptr && pw->estaActivo()) {
+			pw->dibujar(g, bmpPowerup);
+		}
+	}
 	jugador->dibujar(g, bmpTanques);
 	enemigos->dibujar(g, bmpTanques);
 	for (Proyectil* p : proyectiles) {
