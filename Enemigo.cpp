@@ -1,13 +1,13 @@
 #include "Enemigo.h"
 #include "Mapa.h"
-#include "EstrategiaPerseguir.h"
 #include <cmath>
 
 CEnemigo::CEnemigo(short id, short tipo, int posx, int posy, int vidas) : CTanque(id, posx, posy, vidas) {
 	this->tipo = (ETipoTanque)tipo;
 	this->setDireccion(EDireccion::abajo);
 	this->setVelocidad(8);
-	this->estrategia = new EstrategiaPerseguir();
+	// Solo conoce la interfaz IEstrategiaMovimiento; la estrategia concreta se inyecta con setEstrategia()
+	this->estrategia = nullptr;
 	this->objX = -1000;
 	this->objY = -1000;
 }

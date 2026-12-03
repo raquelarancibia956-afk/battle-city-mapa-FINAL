@@ -78,6 +78,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Patrones\Observer;$(ProjectDir)Patrones\Facade;$(ProjectDir)Patrones\Strategy;$(ProjectDir)Patrones\State;$(ProjectDir)Patrones\FactoryMethod;$(ProjectDir)Patrones\Singleton;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
@@ -89,6 +90,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Patrones\Observer;$(ProjectDir)Patrones\Facade;$(ProjectDir)Patrones\Strategy;$(ProjectDir)Patrones\State;$(ProjectDir)Patrones\FactoryMethod;$(ProjectDir)Patrones\Singleton;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
@@ -102,6 +104,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Patrones\Observer;$(ProjectDir)Patrones\Facade;$(ProjectDir)Patrones\Strategy;$(ProjectDir)Patrones\State;$(ProjectDir)Patrones\FactoryMethod;$(ProjectDir)Patrones\Singleton;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
@@ -111,6 +114,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Patrones\Observer;$(ProjectDir)Patrones\Facade;$(ProjectDir)Patrones\Strategy;$(ProjectDir)Patrones\State;$(ProjectDir)Patrones\FactoryMethod;$(ProjectDir)Patrones\Singleton;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
@@ -127,17 +131,17 @@
   <ItemGroup>
     <ClCompile Include="Bloque.cpp" />
     <ClCompile Include="CColeccionEnemigo.cpp" />
-    <ClCompile Include="CFabricaEnemigo.cpp" />
-    <ClCompile Include="CJuegoFacade.cpp" />
-    <ClCompile Include="CMarcadorObserver.cpp" />
-    <ClCompile Include="EstadoNormal.cpp" />
-    <ClCompile Include="EstadoRapido.cpp" />
-    <ClCompile Include="FEnemigoM.cpp" />
-    <ClCompile Include="Mapa.cpp" />
+    <ClCompile Include="Patrones\FactoryMethod\CFabricaEnemigo.cpp" />
+    <ClCompile Include="Patrones\Facade\CJuegoFacade.cpp" />
+    <ClCompile Include="Patrones\Observer\CMarcadorObserver.cpp" />
+    <ClCompile Include="Patrones\State\EstadoNormal.cpp" />
+    <ClCompile Include="Patrones\State\EstadoRapido.cpp" />
+    <ClCompile Include="Patrones\FactoryMethod\FEnemigoM.cpp" />
+    <ClCompile Include="Patrones\Singleton\Mapa.cpp" />
     <ClCompile Include="Controladora.cpp" />
     <ClCompile Include="Enemigo.cpp" />
-    <ClCompile Include="EstrategiaAleatoria.cpp" />
-    <ClCompile Include="EstrategiaPerseguir.cpp" />
+    <ClCompile Include="Patrones\Strategy\EstrategiaAleatoria.cpp" />
+    <ClCompile Include="Patrones\Strategy\EstrategiaPerseguir.cpp" />
     <ClCompile Include="Juego.cpp" />
     <ClCompile Include="Jugador.cpp" />
     <ClCompile Include="Powerup.cpp" />
@@ -147,22 +151,22 @@
   <ItemGroup>
     <ClInclude Include="Bloque.h" />
     <ClInclude Include="CColeccionEnemigo.h" />
-    <ClInclude Include="CFabricaEnemigo.h" />
-    <ClInclude Include="CJuegoFacade.h" />
-    <ClInclude Include="CMarcadorObserver.h" />
+    <ClInclude Include="Patrones\FactoryMethod\CFabricaEnemigo.h" />
+    <ClInclude Include="Patrones\Facade\CJuegoFacade.h" />
+    <ClInclude Include="Patrones\Observer\CMarcadorObserver.h" />
     <ClInclude Include="Comun.h" />
-    <ClInclude Include="CSujetoJuego.h" />
-    <ClInclude Include="EstadoNormal.h" />
-    <ClInclude Include="EstadoRapido.h" />
-    <ClInclude Include="FEnemigoM.h" />
-    <ClInclude Include="IEstadoTanque.h" />
-    <ClInclude Include="IObservadorJuego.h" />
-    <ClInclude Include="Mapa.h" />
+    <ClInclude Include="Patrones\Observer\CSujetoJuego.h" />
+    <ClInclude Include="Patrones\State\EstadoNormal.h" />
+    <ClInclude Include="Patrones\State\EstadoRapido.h" />
+    <ClInclude Include="Patrones\FactoryMethod\FEnemigoM.h" />
+    <ClInclude Include="Patrones\State\IEstadoTanque.h" />
+    <ClInclude Include="Patrones\Observer\IObservadorJuego.h" />
+    <ClInclude Include="Patrones\Singleton\Mapa.h" />
     <ClInclude Include="Controladora.h" />
     <ClInclude Include="Enemigo.h" />
-    <ClInclude Include="EstrategiaAleatoria.h" />
-    <ClInclude Include="EstrategiaPerseguir.h" />
-    <ClInclude Include="IEstrategiaMovimiento.h" />
+    <ClInclude Include="Patrones\Strategy\EstrategiaAleatoria.h" />
+    <ClInclude Include="Patrones\Strategy\EstrategiaPerseguir.h" />
+    <ClInclude Include="Patrones\Strategy\IEstrategiaMovimiento.h" />
     <ClInclude Include="Juego.h">
       <FileType>CppForm</FileType>
     </ClInclude>

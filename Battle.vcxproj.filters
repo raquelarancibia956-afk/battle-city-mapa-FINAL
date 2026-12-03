@@ -13,132 +13,74 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Patrones">
+      <UniqueIdentifier>{A1B2C3D4-0001-4000-8000-000000000001}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Patrones\Observer">
+      <UniqueIdentifier>{A1B2C3D4-0002-4000-8000-000000000002}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Patrones\Facade">
+      <UniqueIdentifier>{A1B2C3D4-0003-4000-8000-000000000003}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Patrones\Strategy">
+      <UniqueIdentifier>{A1B2C3D4-0004-4000-8000-000000000004}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Patrones\State">
+      <UniqueIdentifier>{A1B2C3D4-0005-4000-8000-000000000005}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Patrones\FactoryMethod">
+      <UniqueIdentifier>{A1B2C3D4-0006-4000-8000-000000000006}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Patrones\Singleton">
+      <UniqueIdentifier>{A1B2C3D4-0007-4000-8000-000000000007}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Controladora.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="Juego.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="Mapa.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="Bloque.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="Tanque.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="Powerup.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="Proyectil.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="Jugador.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="Enemigo.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="CColeccionEnemigo.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="CFabricaEnemigo.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="FEnemigoM.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="CJuegoFacade.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="EstrategiaAleatoria.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="EstrategiaPerseguir.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="CMarcadorObserver.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="EstadoNormal.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="EstadoRapido.cpp">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
+    <ClCompile Include="Bloque.cpp"><Filter>Archivos de origen</Filter></ClCompile>
+    <ClCompile Include="CColeccionEnemigo.cpp"><Filter>Archivos de origen</Filter></ClCompile>
+    <ClCompile Include="Controladora.cpp"><Filter>Archivos de origen</Filter></ClCompile>
+    <ClCompile Include="Enemigo.cpp"><Filter>Archivos de origen</Filter></ClCompile>
+    <ClCompile Include="Juego.cpp"><Filter>Archivos de origen</Filter></ClCompile>
+    <ClCompile Include="Jugador.cpp"><Filter>Archivos de origen</Filter></ClCompile>
+    <ClCompile Include="Powerup.cpp"><Filter>Archivos de origen</Filter></ClCompile>
+    <ClCompile Include="Proyectil.cpp"><Filter>Archivos de origen</Filter></ClCompile>
+    <ClCompile Include="Tanque.cpp"><Filter>Archivos de origen</Filter></ClCompile>
+    <ClCompile Include="Patrones\Observer\CMarcadorObserver.cpp"><Filter>Patrones\Observer</Filter></ClCompile>
+    <ClCompile Include="Patrones\Facade\CJuegoFacade.cpp"><Filter>Patrones\Facade</Filter></ClCompile>
+    <ClCompile Include="Patrones\Strategy\EstrategiaPerseguir.cpp"><Filter>Patrones\Strategy</Filter></ClCompile>
+    <ClCompile Include="Patrones\Strategy\EstrategiaAleatoria.cpp"><Filter>Patrones\Strategy</Filter></ClCompile>
+    <ClCompile Include="Patrones\State\EstadoNormal.cpp"><Filter>Patrones\State</Filter></ClCompile>
+    <ClCompile Include="Patrones\State\EstadoRapido.cpp"><Filter>Patrones\State</Filter></ClCompile>
+    <ClCompile Include="Patrones\FactoryMethod\CFabricaEnemigo.cpp"><Filter>Patrones\FactoryMethod</Filter></ClCompile>
+    <ClCompile Include="Patrones\FactoryMethod\FEnemigoM.cpp"><Filter>Patrones\FactoryMethod</Filter></ClCompile>
+    <ClCompile Include="Patrones\Singleton\Mapa.cpp"><Filter>Patrones\Singleton</Filter></ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Juego.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="Controladora.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="Mapa.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="Bloque.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="Comun.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="Tanque.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="Powerup.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="Proyectil.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="Enemigo.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="Jugador.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="CColeccionEnemigo.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="CFabricaEnemigo.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="FEnemigoM.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="CJuegoFacade.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="IEstrategiaMovimiento.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="EstrategiaPerseguir.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="EstrategiaAleatoria.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="IObservadorJuego.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="CSujetoJuego.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="CMarcadorObserver.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="IEstadoTanque.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="EstadoNormal.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="EstadoRapido.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
+    <ClInclude Include="Bloque.h"><Filter>Archivos de encabezado</Filter></ClInclude>
+    <ClInclude Include="CColeccionEnemigo.h"><Filter>Archivos de encabezado</Filter></ClInclude>
+    <ClInclude Include="Comun.h"><Filter>Archivos de encabezado</Filter></ClInclude>
+    <ClInclude Include="Controladora.h"><Filter>Archivos de encabezado</Filter></ClInclude>
+    <ClInclude Include="Enemigo.h"><Filter>Archivos de encabezado</Filter></ClInclude>
+    <ClInclude Include="Juego.h"><Filter>Archivos de encabezado</Filter></ClInclude>
+    <ClInclude Include="Jugador.h"><Filter>Archivos de encabezado</Filter></ClInclude>
+    <ClInclude Include="Powerup.h"><Filter>Archivos de encabezado</Filter></ClInclude>
+    <ClInclude Include="Proyectil.h"><Filter>Archivos de encabezado</Filter></ClInclude>
+    <ClInclude Include="Tanque.h"><Filter>Archivos de encabezado</Filter></ClInclude>
+    <ClInclude Include="Patrones\Observer\IObservadorJuego.h"><Filter>Patrones\Observer</Filter></ClInclude>
+    <ClInclude Include="Patrones\Observer\CSujetoJuego.h"><Filter>Patrones\Observer</Filter></ClInclude>
+    <ClInclude Include="Patrones\Observer\CMarcadorObserver.h"><Filter>Patrones\Observer</Filter></ClInclude>
+    <ClInclude Include="Patrones\Facade\CJuegoFacade.h"><Filter>Patrones\Facade</Filter></ClInclude>
+    <ClInclude Include="Patrones\Strategy\IEstrategiaMovimiento.h"><Filter>Patrones\Strategy</Filter></ClInclude>
+    <ClInclude Include="Patrones\Strategy\EstrategiaPerseguir.h"><Filter>Patrones\Strategy</Filter></ClInclude>
+    <ClInclude Include="Patrones\Strategy\EstrategiaAleatoria.h"><Filter>Patrones\Strategy</Filter></ClInclude>
+    <ClInclude Include="Patrones\State\IEstadoTanque.h"><Filter>Patrones\State</Filter></ClInclude>
+    <ClInclude Include="Patrones\State\EstadoNormal.h"><Filter>Patrones\State</Filter></ClInclude>
+    <ClInclude Include="Patrones\State\EstadoRapido.h"><Filter>Patrones\State</Filter></ClInclude>
+    <ClInclude Include="Patrones\FactoryMethod\CFabricaEnemigo.h"><Filter>Patrones\FactoryMethod</Filter></ClInclude>
+    <ClInclude Include="Patrones\FactoryMethod\FEnemigoM.h"><Filter>Patrones\FactoryMethod</Filter></ClInclude>
+    <ClInclude Include="Patrones\Singleton\Mapa.h"><Filter>Patrones\Singleton</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Juego.resx"><Filter>Archivos de recursos</Filter></EmbeddedResource>
   </ItemGroup>
 </Project>

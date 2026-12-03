@@ -13,19 +13,21 @@ CJuegoFacade::CJuegoFacade() {
 	mapa = CMapa::getInstancia();
 	jugador = new CJugador(1, 4 * ANCHO_IMAGEN, 12 * ALTO_IMAGEN, 3);
 	enemigos = new CColeccionEnemigo();
+	sujeto = new CSujetoJuego();
 	marcador = new CMarcadorObserver();
 	nivelActual = 1;
 	juegoGanado = false;
 	tiempoVelocidadRestante = 0;
 	contadorSpawnPowerup = 0;
-	agregarObservador(marcador);
+	sujeto->agregarObservador(marcador);
 }
 
 CJuegoFacade::~CJuegoFacade() {
 	limpiarProyectiles();
 	limpiarPowerups();
-	quitarObservador(marcador);
+	sujeto->quitarObservador(marcador);
 	delete marcador;
+	delete sujeto;
 	delete jugador;
 	delete enemigos;
 }
@@ -110,7 +112,7 @@ void CJuegoFacade::verificarRecogerPowerups() {
 
 	if (cambioEstado) {
 		std::string nomEstado = jugador->getEstado() ? jugador->getEstado()->getNombre() : "Normal";
-		notificar(jugador->getVidas(), jugador->getPuntuacion(), nivelActual, nomEstado);
+		sujeto->notificar(jugador->getVidas(), jugador->getPuntuacion(), nivelActual, nomEstado);
 	}
 }
 
@@ -135,7 +137,7 @@ void CJuegoFacade::iniciarNivel(int nivel, int cantidadEnemigos) {
 		jugador->setY(12 * ALTO_IMAGEN);
 		jugador->setDireccion(EDireccion::arriba);
 		std::string nomEstado = jugador->getEstado() ? jugador->getEstado()->getNombre() : "Normal";
-		notificar(jugador->getVidas(), jugador->getPuntuacion(), nivelActual, nomEstado);
+		sujeto->notificar(jugador->getVidas(), jugador->getPuntuacion(), nivelActual, nomEstado);
 	}
 	FEnemigoM fabrica;
 	enemigos->crearVarios(&fabrica, cantidadEnemigos, mapa);   
@@ -172,7 +174,7 @@ void CJuegoFacade::verificarAvanceNivel() {
 		} else {
 			juegoGanado = true;
 			limpiarProyectiles();
-			notificar(jugador->getVidas(), jugador->getPuntuacion(), nivelActual, "GANASTE");
+			sujeto->notificar(jugador->getVidas(), jugador->getPuntuacion(), nivelActual, "GANASTE");
 		}
 	}
 }
@@ -211,7 +213,7 @@ void CJuegoFacade::rotarEstadoJugador() {
 	} else {
 		jugador->setEstado(new EstadoNormal());
 	}
-	notificar(jugador->getVidas(), jugador->getPuntuacion(), nivelActual, jugador->getEstado()->getNombre());
+	sujeto->notificar(jugador->getVidas(), jugador->getPuntuacion(), nivelActual, jugador->getEstado()->getNombre());
 }
 
 CJugador* CJuegoFacade::getJugador() {
@@ -338,7 +340,7 @@ void CJuegoFacade::actualizar() {
 
 	if (cambioEstado) {
 		std::string nomEstado = jugador->getEstado() ? jugador->getEstado()->getNombre() : "Normal";
-		notificar(jugador->getVidas(), jugador->getPuntuacion(), nivelActual, nomEstado);
+		sujeto->notificar(jugador->getVidas(), jugador->getPuntuacion(), nivelActual, nomEstado);
 	}
 }
 

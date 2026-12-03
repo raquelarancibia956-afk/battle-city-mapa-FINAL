@@ -9,13 +9,16 @@
 #include "Proyectil.h"
 #include "Powerup.h"
 
-class CJuegoFacade : public CSujetoJuego {
+// Patron Facade: clase INDEPENDIENTE. No hereda de ningun otro patron;
+// agrupa los subsistemas por COMPOSICION (incluido el Observer).
+class CJuegoFacade {
 	CMapa* mapa;
 	CJugador* jugador;
 	CColeccionEnemigo* enemigos;
 	std::vector<Proyectil*> proyectiles;
 	std::vector<Powerup*> powerups;
-	CMarcadorObserver* marcador;
+	CSujetoJuego* sujeto;          // Observer por composicion (tiene-un sujeto)
+	CMarcadorObserver* marcador;   // Observador concreto registrado en el sujeto
 	int nivelActual;
 	bool juegoGanado;
 	int tiempoVelocidadRestante;
