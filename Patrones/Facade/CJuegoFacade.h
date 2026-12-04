@@ -3,13 +3,14 @@
 #include "Mapa.h"
 #include "Jugador.h"
 #include "CColeccionEnemigo.h"
-#include "FEnemigoM.h"
+#include "FEnemigoVerde.h"
+#include "FEnemigoPlateado.h"
+#include "FEnemigoRojo.h"
 #include "CSujetoJuego.h"
 #include "CMarcadorObserver.h"
 #include "Proyectil.h"
 #include "Powerup.h"
 
-// Patron Facade: clase INDEPENDIENTE. No hereda de ningun otro patron;
 // agrupa los subsistemas por COMPOSICION (incluido el Observer).
 class CJuegoFacade {
 	CMapa* mapa;

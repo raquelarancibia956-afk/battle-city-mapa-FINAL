@@ -16,12 +16,19 @@ void CColeccionEnemigo::crear(CFabricaEnemigo* fabrica, int x, int y) {
 	enemigos.push_back(fabrica->crearEnemigo(siguienteId++, x, y));
 }
 
-// CAMBIA: solo coloca enemigos sobre bloques de tipo piso
 void CColeccionEnemigo::crearVarios(CFabricaEnemigo* fabrica, int cantidad, CMapa* mapa) {
+	if (fabrica == nullptr) return;
+	std::vector<CFabricaEnemigo*> fabricas = { fabrica };
+	crearVarios(fabricas, cantidad, mapa);
+}
+
+void CColeccionEnemigo::crearVarios(const std::vector<CFabricaEnemigo*>& fabricas, int cantidad, CMapa* mapa) {
+	if (fabricas.empty()) return;
 	int creados = 0;
 	for (int i = 0; i < MAX_FILAS && creados < cantidad; i++) {
 		for (int j = 0; j < MAX_COLUMNAS && creados < cantidad; j += 4) {
 			if (mapa->getBloque(i, j)->getTipo() == ETipoBloque::piso) {
+				CFabricaEnemigo* fabrica = fabricas[creados % fabricas.size()];
 				crear(fabrica, j * ANCHO_IMAGEN, i * ALTO_IMAGEN);
 				CEnemigo* nuevo = enemigos.back();
 				if (creados % 2 == 0) {

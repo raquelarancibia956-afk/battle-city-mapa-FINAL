@@ -1,0 +1,248 @@
+<mxfile host="app.diagrams.net" modified="2026-12-03T23:36:00.000Z" agent="Antigravity" version="24.7.0" type="device">
+  <diagram id="mvc-battle-city" name="MVC Battle City">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- CONTENEDOR VISTA -->
+        <mxCell id="pkg_vista" value="VISTA (View) - Interfaz Gráfica y Observadores HUD" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#f8f9fa;strokeColor=#6c757d;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="600" height="250" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_juego" value="&lt;b&gt;Juego&lt;/b&gt;&lt;hr/&gt;- juego : CJuegoFacade*&lt;br/&gt;- bmpPiso, bmpBloques...&lt;br/&gt;- bmpPowerup : Bitmap^&lt;br/&gt;- direccionMantenida&lt;hr/&gt;+ timer1_Tick()&lt;br/&gt;+ Juego_KeyDown() / KeyUp()&lt;br/&gt;+ actualizarTitulo()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;align=left;spacingLeft=6;spacingRight=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="45" y="70" width="180" height="190" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_iobs" value="&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;IObservadorJuego&lt;/b&gt;&lt;hr/&gt;+ alCambiarEstado(v, p, n, est)*" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="250" y="95" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_marcador" value="&lt;b&gt;CMarcadorObserver&lt;/b&gt;&lt;hr/&gt;- vidas, puntuacion, nivel : int&lt;br/&gt;- estadoJugador : string&lt;hr/&gt;+ alCambiarEstado(...)&lt;br/&gt;+ getVidas() / getPuntuacion()&lt;br/&gt;+ getNivel() / getEstadoJugador()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;align=left;spacingLeft=6;spacingRight=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="450" y="75" width="165" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- CONTENEDOR CONTROLADOR -->
+        <mxCell id="pkg_ctrl" value="CONTROLADOR (Controller) - Coordinación de Entrada y Eventos" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#f8f9fa;strokeColor=#6c757d;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="660" y="30" width="790" height="250" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_facade" value="&lt;b&gt;CJuegoFacade&lt;/b&gt; &lt;i&gt;(Independiente)&lt;/i&gt;&lt;hr/&gt;- mapa : CMapa*&lt;br/&gt;- jugador : CJugador*&lt;br/&gt;- enemigos : CColeccionEnemigo*&lt;br/&gt;- proyectiles / powerups&lt;br/&gt;- sujeto : CSujetoJuego*&lt;br/&gt;- marcador : CMarcadorObserver*&lt;hr/&gt;+ iniciarNivel(nivel, cant)&lt;br/&gt;+ moverJugador(dir) / dispararJugador()&lt;br/&gt;+ actualizar() / dibujarEscena(...)&lt;br/&gt;+ verificarAvanceNivel() / estaGanado()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;align=left;spacingLeft=6;spacingRight=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="680" y="65" width="245" height="205" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_sujeto" value="&lt;b&gt;CSujetoJuego&lt;/b&gt;&lt;hr/&gt;- observadores : vector&amp;lt;IObservadorJuego*&amp;gt;&lt;hr/&gt;+ agregarObservador(obs)&lt;br/&gt;+ quitarObservador(obs)&lt;br/&gt;+ notificar(vidas, pts, nivel, est)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;align=left;spacingLeft=6;spacingRight=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="955" y="80" width="235" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_ctrl" value="&lt;b&gt;CControladora&lt;/b&gt;&lt;hr/&gt;- mapa : CMapa*&lt;br/&gt;- jugador : CJugador*&lt;br/&gt;- enemigos : CColeccionEnemigo*&lt;hr/&gt;+ Inicializar() / Actualizar()&lt;br/&gt;+ DibujarMapa(...) / DibujarTanques(...)&lt;br/&gt;+ MoverJugador(direccion)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;align=left;spacingLeft=6;spacingRight=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="75" width="220" height="155" as="geometry" />
+        </mxCell>
+
+        <!-- CONTENEDOR MODELO -->
+        <mxCell id="pkg_modelo" value="MODELO (Model) - Entidades, Reglas de Negocio y Patrones" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#f8f9fa;strokeColor=#6c757d;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="310" width="1420" height="840" as="geometry" />
+        </mxCell>
+
+        <!-- Singleton -->
+        <mxCell id="pkg_singleton" value="Singleton" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=4 4;fillColor=#ffffff;strokeColor=#999999;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="350" width="245" height="310" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_mapa" value="&lt;b&gt;CMapa&lt;/b&gt; &lt;i&gt;&amp;lt;&amp;lt;Singleton&amp;gt;&amp;gt;&lt;/i&gt;&lt;hr/&gt;- static instancia : CMapa*&lt;br/&gt;- mapa[13][13] : CBloque*&lt;br/&gt;- nivel : int&lt;hr/&gt;+ static getInstancia() : CMapa*&lt;br/&gt;+ getBloque(i, j) : CBloque*&lt;br/&gt;+ nivel1() ... nivel5()&lt;br/&gt;+ DibujarMapa(...)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;align=left;spacingLeft=6;spacingRight=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="65" y="380" width="215" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_bloque" value="&lt;b&gt;CBloque&lt;/b&gt;&lt;hr/&gt;- tipo : ETipoBloque&lt;br/&gt;- durabilidad : short&lt;hr/&gt;+ setTipo() / getTipo()&lt;br/&gt;+ setDurabilidad() / getDurabilidad()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;align=left;spacingLeft=6;spacingRight=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="65" y="555" width="215" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_proyectil" value="&lt;b&gt;Proyectil&lt;/b&gt;&lt;hr/&gt;- posX, posY, ancho, alto, velocidad&lt;br/&gt;- direccion : EDireccion&lt;br/&gt;- activo, esDelJugador : bool&lt;hr/&gt;+ mover(mapa : CMapa*)&lt;br/&gt;+ dibujar(g : Graphics^)&lt;br/&gt;+ estaActivo() / desactivar()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;align=left;spacingLeft=6;spacingRight=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="690" width="245" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_powerup" value="&lt;b&gt;Powerup&lt;/b&gt;&lt;hr/&gt;- tipo : ETipoPowerup (vel/+vida/-vida)&lt;br/&gt;- tiempo, posX, posY&lt;br/&gt;- activo : bool&lt;hr/&gt;+ dibujar(g, bmpPowerup)&lt;br/&gt;+ actualizarTiempo()&lt;br/&gt;+ getTipo() / estaActivo()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;align=left;spacingLeft=6;spacingRight=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="850" width="245" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- Tanques -->
+        <mxCell id="cls_tanque" value="&lt;i&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;CTanque&lt;/b&gt;&lt;hr/&gt;- id, vidas, velocidad : short&lt;br/&gt;- posX, posY : int&lt;br/&gt;- direccion : EDireccion&lt;hr/&gt;# dibujarSprite(...)&lt;br/&gt;+ puedeMover(x, y, mapa) : bool&lt;br/&gt;+ getters / setters / dibujar(...)*" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;align=left;spacingLeft=6;spacingRight=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="455" y="360" width="215" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_jugador" value="&lt;b&gt;CJugador&lt;/b&gt;&lt;hr/&gt;- nombre : string&lt;br/&gt;- puntuacion : int&lt;br/&gt;- estado : IEstadoTanque*&lt;hr/&gt;+ setEstado(nuevo) / getEstado()&lt;br/&gt;+ mover(dir, mapa, enemigos)&lt;br/&gt;+ puedeMover(x, y, mapa, enemigos)&lt;br/&gt;+ dibujar(g, bmpTanques)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;align=left;spacingLeft=6;spacingRight=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="545" width="220" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_enemigo" value="&lt;b&gt;CEnemigo&lt;/b&gt;&lt;hr/&gt;- estrategia : IEstrategiaMovimiento*&lt;br/&gt;- objX, objY : int&lt;br/&gt;# filaSprite, colSprite : int&lt;hr/&gt;+ setEstrategia(nueva)&lt;br/&gt;+ mover(jugX, jugY, mapa, otros, idx)&lt;br/&gt;+ puedeMoverEnemigo(...) / intentarAvanzar(...)&lt;br/&gt;+ dibujar(g, bmpTanques)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;align=left;spacingLeft=6;spacingRight=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="585" y="545" width="245" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Subclases CEnemigo -->
+        <mxCell id="cls_en_verde" value="&lt;b&gt;CEnemigoVerde&lt;/b&gt;&lt;hr/&gt;filaSprite=4, col=0&lt;br/&gt;vidas=1, vel=8" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;align=center;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="530" y="735" width="115" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_en_plat" value="&lt;b&gt;CEnemigoPlateado&lt;/b&gt;&lt;hr/&gt;filaSprite=8, col=0&lt;br/&gt;vidas=1, vel=12" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=center;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="655" y="735" width="120" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_en_rojo" value="&lt;b&gt;CEnemigoRojo&lt;/b&gt;&lt;hr/&gt;filaSprite=8, col=3&lt;br/&gt;vidas=2, vel=6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;verticalAlign=top;align=center;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="785" y="735" width="115" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- State (Jugador) -->
+        <mxCell id="pkg_state" value="State (Jugador)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=4 4;fillColor=#ffffff;strokeColor=#999999;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="320" y="840" width="280" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_istate" value="&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;IEstadoTanque&lt;/b&gt;&lt;hr/&gt;+ aplicar(jugador : CJugador*)*&lt;br/&gt;+ getNombre()* : const char*" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="355" y="875" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_est_norm" value="&lt;b&gt;EstadoNormal&lt;/b&gt;&lt;hr/&gt;+ aplicar(jugador) [vel=20]&lt;br/&gt;+ getNombre() [&quot;Normal&quot;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;align=center;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="330" y="1005" width="125" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_est_rap" value="&lt;b&gt;EstadoRapido&lt;/b&gt;&lt;hr/&gt;+ aplicar(jugador) [vel=36]&lt;br/&gt;+ getNombre() [&quot;Rapido&quot;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;align=center;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="465" y="1005" width="125" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Coleccion y Factory Method -->
+        <mxCell id="cls_coleccion" value="&lt;b&gt;CColeccionEnemigo&lt;/b&gt;&lt;hr/&gt;- enemigos : vector&amp;lt;CEnemigo*&amp;gt;&lt;br/&gt;- siguienteId : short&lt;hr/&gt;+ crear(fabrica, x, y)&lt;br/&gt;+ crearVarios(fabricas, cant, mapa)&lt;br/&gt;+ eliminar(idx) / limpiar() / cantidad()&lt;br/&gt;+ mover(jugX, jugY, mapa)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;align=left;spacingLeft=6;spacingRight=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="920" y="365" width="230" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pkg_factory" value="Factory Method" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=4 4;fillColor=#ffffff;strokeColor=#999999;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="350" width="250" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_fab_base" value="&lt;i&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;CFabricaEnemigo&lt;/b&gt;&lt;hr/&gt;+ crearEnemigo(id, x, y)* : CEnemigo*" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;verticalAlign=top;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1195" y="385" width="220" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_fab_verde" value="&lt;b&gt;FEnemigoVerde&lt;/b&gt;&lt;hr/&gt;+ crearEnemigo(...) : new CEnemigoVerde" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;align=center;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1195" y="495" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_fab_plat" value="&lt;b&gt;FEnemigoPlateado&lt;/b&gt;&lt;hr/&gt;+ crearEnemigo(...) : new CEnemigoPlateado" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=center;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1195" y="560" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_fab_rojo" value="&lt;b&gt;FEnemigoRojo&lt;/b&gt;&lt;hr/&gt;+ crearEnemigo(...) : new CEnemigoRojo" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;verticalAlign=top;align=center;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1195" y="625" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Strategy (Enemigos) -->
+        <mxCell id="pkg_strategy" value="Strategy (Enemigos)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=4 4;fillColor=#ffffff;strokeColor=#999999;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="960" y="735" width="470" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_istrat" value="&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;IEstrategiaMovimiento&lt;/b&gt;&lt;hr/&gt;+ mover(enemigo, jugX, jugY, mapa, ...)*" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="770" width="320" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_est_pers" value="&lt;b&gt;EstrategiaPerseguir&lt;/b&gt;&lt;hr/&gt;- dirRodeo / pasosRodeo&lt;hr/&gt;+ mover(enemigo, ...)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="905" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_est_aleat" value="&lt;b&gt;EstrategiaAleatoria&lt;/b&gt;&lt;hr/&gt;- pasosEnDireccion : int&lt;hr/&gt;+ mover(enemigo, ...)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;align=center;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="905" width="190" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- RELACIONES -->
+        <!-- Vista <-> Controlador -->
+        <mxCell id="rel_juego_facade" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;startArrow=diamondThin;startFill=1;" edge="1" parent="1" source="cls_juego" target="cls_facade">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="135" y="295"/><mxPoint x="760" y="295"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_facade_sujeto" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;startArrow=diamondThin;startFill=1;" edge="1" parent="1" source="cls_facade" target="cls_sujeto">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_sujeto_iobs" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;startArrow=diamondThin;startFill=0;" edge="1" parent="1" source="cls_sujeto" target="cls_iobs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1070" y="20"/><mxPoint x="340" y="20"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_marc_iobs" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=block;endFill=0;" edge="1" parent="1" source="cls_marcador" target="cls_iobs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Facade -> Modelo -->
+        <mxCell id="rel_fac_mapa" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;" edge="1" parent="1" source="cls_facade" target="cls_mapa">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="700" y="330"/><mxPoint x="172" y="330"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_fac_jug" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;startArrow=diamondThin;startFill=1;" edge="1" parent="1" source="cls_facade" target="cls_jugador">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="730" y="330"/><mxPoint x="400" y="330"/><mxPoint x="400" y="545"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_fac_col" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;startArrow=diamondThin;startFill=1;" edge="1" parent="1" source="cls_facade" target="cls_coleccion">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="860" y="330"/><mxPoint x="1035" y="330"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Modelo interno -->
+        <mxCell id="rel_mapa_blq" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;startArrow=diamondThin;startFill=1;" edge="1" parent="1" source="cls_mapa" target="cls_bloque">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_jug_tanq" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;" edge="1" parent="1" source="cls_jugador" target="cls_tanque">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_en_tanq" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;" edge="1" parent="1" source="cls_enemigo" target="cls_tanque">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Subclases Enemigo -->
+        <mxCell id="rel_ev_en" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;" edge="1" parent="1" source="cls_en_verde" target="cls_enemigo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_ep_en" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;" edge="1" parent="1" source="cls_en_plat" target="cls_enemigo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_er_en" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;" edge="1" parent="1" source="cls_en_rojo" target="cls_enemigo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Coleccion y Fabricas -->
+        <mxCell id="rel_col_en" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;startArrow=diamondThin;startFill=1;" edge="1" parent="1" source="cls_coleccion" target="cls_enemigo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_col_fab" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cls_coleccion" target="cls_fab_base">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_fv_fb" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;" edge="1" parent="1" source="cls_fab_verde" target="cls_fab_base">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1185" y="520"/><mxPoint x="1185" y="422"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_fp_fb" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;" edge="1" parent="1" source="cls_fab_plat" target="cls_fab_base">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1175" y="585"/><mxPoint x="1175" y="422"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_fr_fb" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;" edge="1" parent="1" source="cls_fab_rojo" target="cls_fab_base">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1165" y="650"/><mxPoint x="1165" y="422"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- State -->
+        <mxCell id="rel_jug_istate" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;startArrow=diamondThin;startFill=1;" edge="1" parent="1" source="cls_jugador" target="cls_istate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_enorm_is" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=block;endFill=0;" edge="1" parent="1" source="cls_est_norm" target="cls_istate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_erap_is" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=block;endFill=0;" edge="1" parent="1" source="cls_est_rap" target="cls_istate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Strategy -->
+        <mxCell id="rel_en_istrat" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;startArrow=diamondThin;startFill=1;" edge="1" parent="1" source="cls_enemigo" target="cls_istrat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="910" y="620"/><mxPoint x="910" y="807"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_epers_is" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=block;endFill=0;" edge="1" parent="1" source="cls_est_pers" target="cls_istrat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_eal_is" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=block;endFill=0;" edge="1" parent="1" source="cls_est_aleat" target="cls_istrat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

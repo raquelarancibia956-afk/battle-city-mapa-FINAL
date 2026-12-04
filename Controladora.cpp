@@ -1,5 +1,7 @@
 #include "Controladora.h"
-#include "FEnemigoM.h"
+#include "FEnemigoVerde.h"
+#include "FEnemigoPlateado.h"
+#include "FEnemigoRojo.h"
 
 CControladora::CControladora() {
 	mapa = CMapa::getInstancia();
@@ -7,8 +9,11 @@ CControladora::CControladora() {
 	enemigos = new CColeccionEnemigo();
 
 	mapa->nivel1();                          
-	FEnemigoM fabrica;
-	enemigos->crearVarios(&fabrica, 4, mapa); 
+	FEnemigoVerde fabVerde;
+	FEnemigoPlateado fabPlateado;
+	FEnemigoRojo fabRojo;
+	std::vector<CFabricaEnemigo*> fabricas = { &fabVerde, &fabPlateado, &fabRojo };
+	enemigos->crearVarios(fabricas, 4, mapa);
 }
 void CControladora::Inicializar() {
 	mapa->nivel1();

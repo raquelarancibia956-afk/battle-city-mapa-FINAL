@@ -3,26 +3,18 @@
 #include "Tanque.h"
 #include "IEstrategiaMovimiento.h"
 
-enum ETipoTanque {
-	tipo1,
-	tipo2,
-	tipo3,
-	tipo4,
-	tipo5
-};
-
 class CMapa;
 
 class CEnemigo : public CTanque {
-	ETipoTanque tipo;
 	IEstrategiaMovimiento* estrategia;
 	int objX;
 	int objY;
+protected:
+	int filaSprite;
+	int colSprite;
 public:
-	CEnemigo(short id, short tipo, int posx, int posy, int vidas);
+	CEnemigo(short id, int posx, int posy, int vidas);
 	~CEnemigo() override;
-	void setTipo(ETipoTanque tipo);
-	ETipoTanque getTipo();
 	void setEstrategia(IEstrategiaMovimiento* nuevaEstrategia);
 
 	void dibujar(Graphics^ g, Bitmap^ bmpTanques) override;

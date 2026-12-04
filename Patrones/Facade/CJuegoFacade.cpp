@@ -139,8 +139,11 @@ void CJuegoFacade::iniciarNivel(int nivel, int cantidadEnemigos) {
 		std::string nomEstado = jugador->getEstado() ? jugador->getEstado()->getNombre() : "Normal";
 		sujeto->notificar(jugador->getVidas(), jugador->getPuntuacion(), nivelActual, nomEstado);
 	}
-	FEnemigoM fabrica;
-	enemigos->crearVarios(&fabrica, cantidadEnemigos, mapa);   
+	FEnemigoVerde fabVerde;
+	FEnemigoPlateado fabPlateado;
+	FEnemigoRojo fabRojo;
+	std::vector<CFabricaEnemigo*> fabricas = { &fabVerde, &fabPlateado, &fabRojo };
+	enemigos->crearVarios(fabricas, cantidadEnemigos, mapa);   
 	generarPowerupAleatorio();
 	generarPowerupAleatorio();
 }

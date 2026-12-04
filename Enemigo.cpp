@@ -2,26 +2,20 @@
 #include "Mapa.h"
 #include <cmath>
 
-CEnemigo::CEnemigo(short id, short tipo, int posx, int posy, int vidas) : CTanque(id, posx, posy, vidas) {
-	this->tipo = (ETipoTanque)tipo;
+CEnemigo::CEnemigo(short id, int posx, int posy, int vidas) : CTanque(id, posx, posy, vidas) {
 	this->setDireccion(EDireccion::abajo);
 	this->setVelocidad(8);
 	// Solo conoce la interfaz IEstrategiaMovimiento; la estrategia concreta se inyecta con setEstrategia()
 	this->estrategia = nullptr;
 	this->objX = -1000;
 	this->objY = -1000;
+	this->filaSprite = FILA_ENEMIGO;
+	this->colSprite = 0;
 }
 
 CEnemigo::~CEnemigo() {
 	delete estrategia;
 	estrategia = nullptr;
-}
-
-void CEnemigo::setTipo(ETipoTanque tipo) {
-	this->tipo = tipo;
-}
-ETipoTanque CEnemigo::getTipo() {
-	return this->tipo;
 }
 
 void CEnemigo::setEstrategia(IEstrategiaMovimiento* nuevaEstrategia) {
@@ -32,9 +26,7 @@ void CEnemigo::setEstrategia(IEstrategiaMovimiento* nuevaEstrategia) {
 }
 
 void CEnemigo::dibujar(Graphics^ g, Bitmap^ bmpTanques) {
-	int t = (int)tipo;
-	if (t >= MAX_TIPOS_ENEMIGO) t = MAX_TIPOS_ENEMIGO - 1;
-	dibujarSprite(g, bmpTanques, FILA_ENEMIGO + t * FILAS_POR_TIPO, 0);
+	dibujarSprite(g, bmpTanques, filaSprite, colSprite);
 }
 
 bool CEnemigo::puedeMoverEnemigo(int nx, int ny, CMapa* mapa, const std::vector<CEnemigo*>* otrosEnemigos, int indiceActual) {

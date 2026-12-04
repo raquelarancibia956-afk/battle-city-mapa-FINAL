@@ -12,7 +12,8 @@ public:
 	~CColeccionEnemigo();
 
 	void crear(CFabricaEnemigo* fabrica, int x, int y);
-	void crearVarios(CFabricaEnemigo* fabrica, int cantidad, CMapa* mapa);   // CAMBIA: recibe el mapa
+	void crearVarios(CFabricaEnemigo* fabrica, int cantidad, CMapa* mapa);
+	void crearVarios(const std::vector<CFabricaEnemigo*>& fabricas, int cantidad, CMapa* mapa);
 	void eliminar(int indice);
 	void limpiar();
 	CEnemigo* obtener(int indice);

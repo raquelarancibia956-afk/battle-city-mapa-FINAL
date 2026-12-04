@@ -40,6 +40,9 @@
     <ClCompile Include="CColeccionEnemigo.cpp"><Filter>Archivos de origen</Filter></ClCompile>
     <ClCompile Include="Controladora.cpp"><Filter>Archivos de origen</Filter></ClCompile>
     <ClCompile Include="Enemigo.cpp"><Filter>Archivos de origen</Filter></ClCompile>
+    <ClCompile Include="EnemigoVerde.cpp"><Filter>Archivos de origen</Filter></ClCompile>
+    <ClCompile Include="EnemigoPlateado.cpp"><Filter>Archivos de origen</Filter></ClCompile>
+    <ClCompile Include="EnemigoRojo.cpp"><Filter>Archivos de origen</Filter></ClCompile>
     <ClCompile Include="Juego.cpp"><Filter>Archivos de origen</Filter></ClCompile>
     <ClCompile Include="Jugador.cpp"><Filter>Archivos de origen</Filter></ClCompile>
     <ClCompile Include="Powerup.cpp"><Filter>Archivos de origen</Filter></ClCompile>
@@ -52,7 +55,9 @@
     <ClCompile Include="Patrones\State\EstadoNormal.cpp"><Filter>Patrones\State</Filter></ClCompile>
     <ClCompile Include="Patrones\State\EstadoRapido.cpp"><Filter>Patrones\State</Filter></ClCompile>
     <ClCompile Include="Patrones\FactoryMethod\CFabricaEnemigo.cpp"><Filter>Patrones\FactoryMethod</Filter></ClCompile>
-    <ClCompile Include="Patrones\FactoryMethod\FEnemigoM.cpp"><Filter>Patrones\FactoryMethod</Filter></ClCompile>
+    <ClCompile Include="Patrones\FactoryMethod\FEnemigoVerde.cpp"><Filter>Patrones\FactoryMethod</Filter></ClCompile>
+    <ClCompile Include="Patrones\FactoryMethod\FEnemigoPlateado.cpp"><Filter>Patrones\FactoryMethod</Filter></ClCompile>
+    <ClCompile Include="Patrones\FactoryMethod\FEnemigoRojo.cpp"><Filter>Patrones\FactoryMethod</Filter></ClCompile>
     <ClCompile Include="Patrones\Singleton\Mapa.cpp"><Filter>Patrones\Singleton</Filter></ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -61,6 +66,9 @@
     <ClInclude Include="Comun.h"><Filter>Archivos de encabezado</Filter></ClInclude>
     <ClInclude Include="Controladora.h"><Filter>Archivos de encabezado</Filter></ClInclude>
     <ClInclude Include="Enemigo.h"><Filter>Archivos de encabezado</Filter></ClInclude>
+    <ClInclude Include="EnemigoVerde.h"><Filter>Archivos de encabezado</Filter></ClInclude>
+    <ClInclude Include="EnemigoPlateado.h"><Filter>Archivos de encabezado</Filter></ClInclude>
+    <ClInclude Include="EnemigoRojo.h"><Filter>Archivos de encabezado</Filter></ClInclude>
     <ClInclude Include="Juego.h"><Filter>Archivos de encabezado</Filter></ClInclude>
     <ClInclude Include="Jugador.h"><Filter>Archivos de encabezado</Filter></ClInclude>
     <ClInclude Include="Powerup.h"><Filter>Archivos de encabezado</Filter></ClInclude>
@@ -77,7 +85,9 @@
     <ClInclude Include="Patrones\State\EstadoNormal.h"><Filter>Patrones\State</Filter></ClInclude>
     <ClInclude Include="Patrones\State\EstadoRapido.h"><Filter>Patrones\State</Filter></ClInclude>
     <ClInclude Include="Patrones\FactoryMethod\CFabricaEnemigo.h"><Filter>Patrones\FactoryMethod</Filter></ClInclude>
-    <ClInclude Include="Patrones\FactoryMethod\FEnemigoM.h"><Filter>Patrones\FactoryMethod</Filter></ClInclude>
+    <ClInclude Include="Patrones\FactoryMethod\FEnemigoVerde.h"><Filter>Patrones\FactoryMethod</Filter></ClInclude>
+    <ClInclude Include="Patrones\FactoryMethod\FEnemigoPlateado.h"><Filter>Patrones\FactoryMethod</Filter></ClInclude>
+    <ClInclude Include="Patrones\FactoryMethod\FEnemigoRojo.h"><Filter>Patrones\FactoryMethod</Filter></ClInclude>
     <ClInclude Include="Patrones\Singleton\Mapa.h"><Filter>Patrones\Singleton</Filter></ClInclude>
   </ItemGroup>
   <ItemGroup>
